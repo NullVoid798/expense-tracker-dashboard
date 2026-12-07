@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Expense Tracker</h1>
+        <div class="summary">
+            <div class="balance">
+                <p>Total Balance</p>
+                <h2 id="balance">$0.00</h2>
+            </div>
+
+            <div class="income">
+                <p>Total Income</p>
+                <h2 id="income">$0.00</h2>
+            </div>
+
+            <div class="expenses">
+                <p>Total Expenses</p>
+                <h2 id="expenses">$0.00</h2>
+            </div>
+        </div>
+        <div class="monthly-summary">
+            <h3 id="monthly-heading">Monthly Summary</h3>
+
+            <div class="monthly-card">
+                <p>Monthly Income</p>
+                <h2 id="monthly-income">$0.00</h2>
+            </div>
+
+            <div class="monthly-card">
+                <p>Monthly Expenses</p>
+                <h2 id="monthly-expenses">$0.00</h2>
+            </div>
+
+            <div class="monthly-card">
+                <p>Monthly Balance</p>
+                <h2 id="monthly-balance">$0.00</h2>
+            </div>
+        </div>
+        <div class="transaction-form">
+            <h4>Add Transaction</h4>
+            <input type="text" id="transaction-name" placeholder="Transaction name" required>
+            <input type="number" id="amount" placeholder="Amount in USD" min="0.01" step="0.01" required>
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+            <select id="category">
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="shopping">Shopping</option>
+                <option value="bills">Bills</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="other">Other</option>
+            </select>
+            <button id="add-transaction">Add Transaction</button>
+            <div class="history">
+                <h3>Transaction History</h3>
+                <div class="transaction-controls">
+                    <input
+                        type="text"
+                        id="search-transactions"
+                        placeholder="Search transactions..."
+                    >
+                    <select id="sort-transactions">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Amount</option>
+                        <option value="lowest">Lowest Amount</option>
+                    </select>
+
+                    <select id="filter-type">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <select id="filter-category">
+                        <option value="all">All Categories</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="bills">Bills</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <ul id="transaction-list"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
